@@ -7,6 +7,15 @@ let currentCarouselIndex = 0;
 let currentProjectImages = [];
 
 async function initGallery() {
+  if (window.PORTFOLIO_PROJECTS_DATA && window.PORTFOLIO_PROJECTS_DATA.length > 0) {
+    allProjectsData = window.PORTFOLIO_PROJECTS_DATA;
+    renderProjects('all');
+    renderPhotographyGrid();
+    setupFilters();
+    setupModalEvents();
+    return;
+  }
+
   try {
     const res = await fetch('assets/data/projects.json');
     allProjectsData = await res.json();
