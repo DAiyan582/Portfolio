@@ -73,7 +73,7 @@
         title: 'A Egg Seller',
         description: 'A poignant documentary photography series capturing the resilience of everyday micro-entrepreneurs in the vibrant streets of Bangladesh — recognized in PhotoCrowd.',
         category: 'Street Photography',
-        href: './projects/pantone-very-peri-poster-design.html',
+        href: './projects/a-egg-seller.html',
         topics: ['Documentary', 'Monochrome', 'PhotoCrowd'],
         image: 'https://framerusercontent.com/images/i0iRRjKF80KDGCxtHWreGYRCsI.jpg?width=5184&height=3456'
       },
@@ -81,7 +81,7 @@
         title: 'Rhythm of Life',
         description: 'A cinematic road exploration documenting highway motion, transient horizons, golden hour light transitions, and atmospheric lifestyle silhouettes in motion.',
         category: 'Highway Photography',
-        href: './projects/intenza-brand-boutique-e-gift-card-design.html',
+        href: './projects/rhythm-of-life.html',
         topics: ['Motion Blur', 'Golden Hour', 'PhotoCrowd'],
         image: './assets/images/rythem_cover.jpg'
       },
@@ -89,7 +89,7 @@
         title: 'Natures & Botanica',
         description: 'A macro visual study capturing delicate organic textures, petal veins, soft dew drops, and ephemeral bloom moments of Bangladeshi flora with velvety bokeh.',
         category: 'Macro & Fine Art',
-        href: './projects/innovatetech-identity-rollout.html',
+        href: './projects/natures-botanica.html',
         topics: ['Macro Art', 'Botanical', 'Fine Art'],
         image: './assets/images/natures_cover.jpg'
       },
@@ -97,7 +97,7 @@
         title: 'My Crush — Feline Portraiture',
         description: 'An endearing portrait study highlighting expressive feline curiosity, luminous iris reflections, and fine fur texture rendered with gentle ambient light.',
         category: 'Portraiture',
-        href: './projects/vistahaven-stunning-real-estate-template.html',
+        href: './projects/my-crush.html',
         topics: ['Animal Portrait', 'Catchlight', 'Storytelling'],
         image: './assets/images/my_crush_cover.jpg'
       }

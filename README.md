@@ -45,10 +45,10 @@ All engineering projects featured on the home page are curated directly from [`D
 
 | # | Series | Category | Page |
 | :-: | :--- | :--- | :--- |
-| **1** | **A Egg Seller** | Documentary & Street Photography | [`projects/pantone-very-peri-poster-design.html`](projects/pantone-very-peri-poster-design.html) |
-| **2** | **Rhythm of Life** | Cinematic & Highway Photography | [`projects/intenza-brand-boutique-e-gift-card-design.html`](projects/intenza-brand-boutique-e-gift-card-design.html) |
-| **3** | **Natures & Botanica** | Macro & Botanical Fine Art | [`projects/innovatetech-identity-rollout.html`](projects/innovatetech-identity-rollout.html) |
-| **4** | **My Crush — Feline Portraiture** | Animal Portraiture & Storytelling | [`projects/vistahaven-stunning-real-estate-template.html`](projects/vistahaven-stunning-real-estate-template.html) |
+| **1** | **A Egg Seller** | Documentary & Street Photography | [`projects/a-egg-seller.html`](projects/a-egg-seller.html) |
+| **2** | **Rhythm of Life** | Cinematic & Highway Photography | [`projects/rhythm-of-life.html`](projects/rhythm-of-life.html) |
+| **3** | **Natures & Botanica** | Macro & Botanical Fine Art | [`projects/natures-botanica.html`](projects/natures-botanica.html) |
+| **4** | **My Crush — Feline Portraiture** | Animal Portraiture & Storytelling | [`projects/my-crush.html`](projects/my-crush.html) |
 
 ---
 
