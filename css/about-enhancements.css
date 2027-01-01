@@ -1,0 +1,333 @@
+/* ==========================================================================
+   ABOUT PAGE ENHANCEMENTS — STATS STRIP, TIMELINE & INTERACTIVE TECH STACK
+   Matches Daiyan Rahman's editorial dark theme (#1a1a1b, #d0ff71, Antonio)
+   ========================================================================== */
+
+/* 1. Impact at a Glance Stats Strip */
+#dr-impact-stats {
+  width: 100%;
+  max-width: 1120px;
+  margin: 44px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dr-stats-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d0ff71;
+  margin-bottom: 16px;
+}
+
+.dr-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d0ff71;
+  box-shadow: 0 0 12px rgba(208, 255, 113, 0.75);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dr-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dr-stat-card {
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.dr-stat-card:hover {
+  border-color: rgba(208, 255, 113, 0.65);
+  background: rgba(208, 255, 113, 0.05);
+  transform: translateY(-3px);
+}
+
+.dr-stat-value {
+  font-family: 'Antonio', 'Inter', sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1;
+  color: #d0ff71;
+  margin-bottom: 8px;
+}
+
+.dr-stat-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.dr-stat-sub {
+  font-size: 12px;
+  color: #9e9e9e;
+  line-height: 1.4;
+}
+
+/* Shared Section Container for Upgraded Journey & Tech Stack */
+section[data-framer-name="Experience"].dr-upgraded,
+section[data-framer-name="Tech Stack"].dr-upgraded {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: #1a1a1b !important;
+  overflow: visible !important;
+}
+
+section[data-framer-name="Experience"].dr-upgraded > :not(#dr-journey-section),
+section[data-framer-name="Tech Stack"].dr-upgraded > :not(#dr-tech-section) {
+  display: none !important;
+}
+
+.dr-section-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px 24px;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+.dr-section-wrap * {
+  box-sizing: border-box;
+}
+
+.dr-sec-title {
+  margin: 0 0 14px;
+  font-family: 'Antonio', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 6.4vw, 74px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dr-sec-sub {
+  margin: 0 0 42px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b5b5b5;
+  max-width: 640px;
+}
+
+/* 4. Visual Timeline ("Discover My Journey") */
+.dr-timeline {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 8px 34px;
+  list-style: none;
+}
+
+.dr-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: linear-gradient(180deg, #d0ff71 0%, rgba(208, 255, 113, 0.2) 100%);
+}
+
+.dr-tl-item {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.dr-tl-item:last-child {
+  margin-bottom: 0;
+}
+
+.dr-tl-item:hover {
+  border-color: rgba(208, 255, 113, 0.65);
+  background: rgba(208, 255, 113, 0.04);
+  transform: translateX(4px);
+}
+
+.dr-tl-dot {
+  position: absolute;
+  left: -31px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a1a1b;
+  border: 3px solid #d0ff71;
+  box-shadow: 0 0 12px rgba(208, 255, 113, 0.7);
+}
+
+.dr-tl-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dr-tl-role {
+  margin: 0;
+  font-family: 'Antonio', 'Inter', sans-serif;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dr-tl-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #d0ff71;
+  background: rgba(208, 255, 113, 0.1);
+  border: 1px solid rgba(208, 255, 113, 0.35);
+}
+
+.dr-tl-org {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e4e4e7;
+  margin-bottom: 6px;
+}
+
+.dr-tl-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b5b5b5;
+}
+
+/* 3. Interactive Grouped Tech Stack Cards */
+.dr-stack-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dr-stack-group {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.dr-stack-group:hover {
+  border-color: rgba(208, 255, 113, 0.65);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dr-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dr-group-title {
+  margin: 0;
+  font-family: 'Antonio', 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dr-group-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dr-badge-lime { color: #d0ff71; background: rgba(208, 255, 113, 0.12); border: 1px solid rgba(208, 255, 113, 0.4); }
+.dr-badge-cyan { color: #00dfd8; background: rgba(0, 223, 216, 0.12); border: 1px solid rgba(0, 223, 216, 0.4); }
+.dr-badge-indigo { color: #a5b4fc; background: rgba(94, 103, 230, 0.18); border: 1px solid rgba(94, 103, 230, 0.5); }
+
+.dr-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dr-tool-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.dr-tool-card:hover {
+  border-color: rgba(208, 255, 113, 0.55);
+  background: rgba(208, 255, 113, 0.05);
+  transform: translateX(3px);
+}
+
+.dr-tool-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dr-tool-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: #d0ff71;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dr-tool-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #b5b5b5;
+}
+
+@media (max-width: 960px) {
+  .dr-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dr-stack-groups { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .dr-stats-grid { grid-template-columns: 1fr; }
+  .dr-section-wrap { padding: 64px 18px; }
+}
