@@ -243,8 +243,17 @@
     });
   }
 
+  function toSlug(item) {
+    return String(item.name || item.title || 'project')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   function buildListHtml(items, type) {
+    var onProjects = isProjectsPage();
     return items.map(function (item, idx) {
+      var slug = toSlug(item);
       var badge = type === 'github' ? (item.language || 'Code') : (item.category || 'Photography');
       var preview = resolveImage(item, type === 'github' ? '#d0ff71' : '#5e67e6');
       var tagsHtml = (item.topics || []).map(function (t) {
@@ -267,9 +276,13 @@
         actionsHtml += '<a class="ghp-btn ghp-btn-ghost" href="https://www.photocrowd.com/daiyanrahman/" target="_blank" rel="noopener noreferrer">PhotoCrowd ↗</a>';
       }
 
+      // On Home: clicking any picture goes to projects.html#<slug>.
+      // On Projects: clicking any picture goes to that exact project's html file in projects/.
+      var thumbHref = onProjects ? (item.href || './projects.html') : ('./projects.html#' + slug);
+      var thumbLabel = onProjects ? 'Open Project Page ↗' : 'View in Projects ↗';
       var openDefault = type === 'github' && idx === 0;
       return '' +
-        '<li class="ghp-item' + (openDefault ? ' is-open' : '') + '" data-preview="' + escapeHtml(preview) + '" data-title="' + escapeHtml(item.title) + '" data-lang="' + escapeHtml(badge) + '">' +
+        '<li id="proj-' + escapeHtml(slug) + '" class="ghp-item' + (openDefault ? ' is-open' : '') + '" data-slug="' + escapeHtml(slug) + '" data-preview="' + escapeHtml(preview) + '" data-title="' + escapeHtml(item.title) + '" data-lang="' + escapeHtml(badge) + '">' +
           '<button class="ghp-trigger" type="button" aria-expanded="' + (openDefault ? 'true' : 'false') + '">' +
             '<span class="ghp-trigger-left">' +
               '<span class="ghp-index">' + (idx + 1) + '.</span>' +
@@ -290,9 +303,10 @@
                   (tagsHtml ? '<div class="ghp-tags">' + tagsHtml + '</div>' : '') +
                   '<div class="ghp-actions">' + actionsHtml + '</div>' +
                 '</div>' +
-                '<div class="ghp-inline-thumb">' +
+                '<a class="ghp-inline-thumb" href="' + escapeHtml(thumbHref) + '" aria-label="' + escapeHtml(item.title + ' — ' + thumbLabel) + '">' +
                   '<img src="' + escapeHtml(preview) + '" alt="' + escapeHtml(item.title) + ' preview" loading="lazy">' +
-                '</div>' +
+                  '<span class="ghp-thumb-overlay">' + thumbLabel + '</span>' +
+                '</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -365,6 +379,28 @@
       '</div>';
 
     section.querySelectorAll('.ghp-list').forEach(wireAccordions);
+
+    // If arriving on projects.html#<slug>, open that exact project and scroll to it
+    if (isProjectsPage() && location.hash) {
+      var targetSlug = location.hash.replace(/^#(?:proj-)?/, '').toLowerCase();
+      var matchItem = section.querySelector('.ghp-item[data-slug="' + targetSlug + '"]');
+      if (matchItem) {
+        var parentList = matchItem.closest('.ghp-list');
+        if (parentList) {
+          parentList.querySelectorAll('.ghp-item.is-open').forEach(function (openItem) {
+            openItem.classList.remove('is-open');
+            var btn = openItem.querySelector('.ghp-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+        }
+        matchItem.classList.add('is-open');
+        var mBtn = matchItem.querySelector('.ghp-trigger');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'true');
+        setTimeout(function () {
+          matchItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    }
 
     // Force clean browser navigation for local page links inside Featured Projects
     // & Photography so Framer's SPA router can never hijack the click.
