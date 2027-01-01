@@ -257,10 +257,6 @@
         actionsHtml += '<a class="ghp-btn ghp-btn-ghost" href="https://www.photocrowd.com/daiyanrahman/" target="_blank" rel="noopener noreferrer">PhotoCrowd ↗</a>';
       }
 
-      var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-      var projectsHref = isHttp ? '/projects#project' : './projects.html#project';
-      var thumbHref = type === 'github' ? projectsHref : (isHttp && item.href ? item.href.replace(/^\.\//, '/').replace(/\.html$/i, '') : (item.href || projectsHref));
-      var thumbLabel = type === 'github' ? 'Visual Showcase ↗' : 'View Series ↗';
       var openDefault = type === 'github' && idx === 0;
       return '' +
         '<li class="ghp-item' + (openDefault ? ' is-open' : '') + '" data-preview="' + escapeHtml(preview) + '" data-title="' + escapeHtml(item.title) + '" data-lang="' + escapeHtml(badge) + '">' +
@@ -284,10 +280,9 @@
                   (tagsHtml ? '<div class="ghp-tags">' + tagsHtml + '</div>' : '') +
                   '<div class="ghp-actions">' + actionsHtml + '</div>' +
                 '</div>' +
-                '<a class="ghp-inline-thumb" href="' + escapeHtml(thumbHref) + '" aria-label="' + escapeHtml(item.title + ' — ' + thumbLabel) + '">' +
+                '<div class="ghp-inline-thumb">' +
                   '<img src="' + escapeHtml(preview) + '" alt="' + escapeHtml(item.title) + ' preview" loading="lazy">' +
-                  '<span class="ghp-thumb-overlay">' + thumbLabel + '</span>' +
-                '</a>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -358,20 +353,6 @@
       '</div>';
 
     section.querySelectorAll('.ghp-list').forEach(wireAccordions);
-
-    // Force a clean full-page navigation on thumbnail clicks so Framer's SPA
-    // router can never hijack the click and show the old cached Home page.
-    section.querySelectorAll('.ghp-inline-thumb').forEach(function (thumb) {
-      thumb.addEventListener('click', function (e) {
-        var href = thumb.getAttribute('href');
-        if (!href) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-        window.location.assign(href);
-      }, true);
-    });
-
     attachHoverPopup(section);
   }
 
