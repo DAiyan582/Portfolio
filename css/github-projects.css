@@ -468,3 +468,76 @@ section[data-framer-name="Project"].ghp-replaced > :not(#gh-projects-section) {
     display: none !important;
   }
 }
+
+/* Light theme support — matches Framer's light palette (#fff, #18181b, #5e67e6) */
+@media (prefers-color-scheme: light) {
+  section[data-framer-name="Project"].ghp-replaced,
+  #gh-projects-section {
+    background: #ffffff !important;
+    color: #18181b;
+  }
+
+  .ghp-eyebrow { color: #5e67e6; }
+  .ghp-dot { background: #5e67e6; box-shadow: 0 0 10px rgba(94, 103, 230, 0.45); }
+  .ghp-title, .ghp-index, .ghp-name, .ghp-chevron { color: #18181b; }
+  .ghp-subtitle, .ghp-hint, .ghp-stat { color: #52525b; }
+  .ghp-desc { color: #27272a; }
+
+  .ghp-status-pill {
+    color: #18181b;
+    background: rgba(24, 24, 27, 0.04);
+    border-color: rgba(24, 24, 27, 0.16);
+  }
+  .ghp-status-pill:hover {
+    border-color: #5e67e6;
+    background: rgba(94, 103, 230, 0.08);
+  }
+
+  .ghp-list { border-top-color: rgba(24, 24, 27, 0.16); }
+  .ghp-item { border-bottom-color: rgba(24, 24, 27, 0.16); }
+  .ghp-item:hover { border-bottom-color: #5e67e6; }
+  .ghp-item:hover .ghp-index,
+  .ghp-item.is-open .ghp-index,
+  .ghp-item:hover .ghp-name,
+  .ghp-item.is-open .ghp-name,
+  .ghp-item.is-open .ghp-chevron { color: #5e67e6; }
+
+  .ghp-lang-mini {
+    color: #3f3f46;
+    border-color: rgba(24, 24, 27, 0.18);
+    background: rgba(24, 24, 27, 0.04);
+  }
+
+  .ghp-tag {
+    color: #27272a;
+    background: rgba(24, 24, 27, 0.05);
+    border-color: rgba(24, 24, 27, 0.14);
+  }
+
+  .ghp-btn-primary { background: #5e67e6; color: #ffffff; }
+  .ghp-btn-ghost { color: #18181b; border-color: rgba(24, 24, 27, 0.24); }
+  .ghp-btn-ghost:hover { border-color: #5e67e6; }
+
+  .ghp-inline-thumb {
+    border-color: rgba(24, 24, 27, 0.14);
+    background: #f4f4f5;
+  }
+  .ghp-inline-thumb:hover {
+    border-color: #5e67e6;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  }
+  .ghp-thumb-overlay {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(94, 103, 230, 0.45);
+    color: #5e67e6;
+  }
+
+  #ghp-hover-popup {
+    background: #ffffff;
+    border-color: rgba(94, 103, 230, 0.55);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
+  }
+  .ghp-popup-caption { background: rgba(255, 255, 255, 0.96); }
+  .ghp-popup-title { color: #18181b; }
+  .ghp-popup-lang { color: #5e67e6; }
+}
