@@ -3,9 +3,9 @@
    ========================================================================== */
 (function () {
   var STATS = [
-    { value: '5+', title: 'Engineering & AI Projects', sub: 'DSAhub, SMISHING, EcoRoute, Cricket Sim & Agribot' },
+    { value: '5+', title: 'Engineering & AI Projects', sub: 'DSAhub, SMISHING, EcoRoute, Cricket & Agribot' },
     { value: '93.17%', title: 'ML Accuracy', sub: 'Hybrid 1D-CNN + TF-IDF SMS Phishing Defense' },
-    { value: 'R² 0.9965', title: 'CO₂ Prediction Model', sub: 'Physics-aware EcoRoute routing for Dhaka' },
+    { value: '0.9965', title: 'CO₂ Model R²', sub: 'Physics-aware EcoRoute routing for Dhaka' },
     { value: '4', title: 'PhotoCrowd Series', sub: 'Street, Highway, Macro & Portrait storytelling' }
   ];
 
