@@ -383,3 +383,67 @@ section[data-framer-name="Tech Stack"].dr-upgraded > :not(#dr-tech-section) {
   .dr-stats-grid { grid-template-columns: 1fr; }
   .dr-section-wrap { padding: 64px 18px; }
 }
+
+/* Floating Certificate Hover Popup */
+#dr-cert-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147482000;
+  width: 320px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.86);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111113;
+  border: 1px solid rgba(208, 255, 113, 0.6);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  will-change: transform, opacity;
+}
+
+#dr-cert-popup.is-visible {
+  opacity: 1;
+}
+
+#dr-cert-popup img {
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  display: block;
+  background: #18181b;
+}
+
+.dr-cert-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(18, 18, 21, 0.96);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.dr-cert-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dr-cert-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #d0ff71;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+@media (max-width: 810px) {
+  #dr-cert-popup {
+    display: none !important;
+  }
+}

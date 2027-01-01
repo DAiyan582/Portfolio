@@ -14,31 +14,41 @@
       role: 'B.Sc. Honours in Engineering',
       date: '2023 – May 2027',
       org: 'United International University (UIU)',
-      desc: 'Pursuing undergraduate honours while building full-stack web apps, Green Computing AI models, and IoT robotics.'
+      desc: 'Pursuing undergraduate honours while building full-stack web apps, Green Computing AI models, and IoT robotics.',
+      certFile: './assets/certificates/uiu-honours.jpg',
+      certTag: 'Academic'
     },
     {
       role: 'UIU Photography Club',
       date: '2024 – Present',
       org: 'General Member · Visual Storytelling',
-      desc: 'Collaborating on campus exhibitions, street documentation, and creative visual storytelling.'
+      desc: 'Collaborating on campus exhibitions, street documentation, and creative visual storytelling.',
+      certFile: './assets/certificates/uiu-photography-club.jpg',
+      certTag: 'Membership'
     },
     {
       role: 'PhotoCrowd Contributor (Daiyan Studio)',
       date: 'Mar 2024 – Present',
       org: 'Global Photography Community',
-      desc: 'Published documentary, highway motion, macro botanical, and portrait photography series recognized on PhotoCrowd.'
+      desc: 'Published documentary, highway motion, macro botanical, and portrait photography series recognized on PhotoCrowd.',
+      certFile: './assets/certificates/photocrowd.jpg',
+      certTag: 'Photography'
     },
     {
       role: 'Founder & General Secretary',
       date: '2019 – 2024',
       org: 'SRCC Math Club · SRCC Science Club',
-      desc: 'Founded and led the math club, mentored peers in algorithmic thinking, and organized problem-solving workshops.'
+      desc: 'Founded and led the math club, mentored peers in algorithmic thinking, and organized problem-solving workshops.',
+      certFile: './assets/certificates/srcc-math-club.jpg',
+      certTag: 'Leadership'
     },
     {
       role: '2nd Prize — Math Olympiad',
       date: 'Award',
       org: 'SOS Hermann Gmeiner College Dhaka Science Fest',
-      desc: 'Recognized for analytical problem-solving and mathematical reasoning in inter-college competition.'
+      desc: 'Recognized for analytical problem-solving and mathematical reasoning in inter-college competition.',
+      certFile: './assets/certificates/math-olympiad.jpg',
+      certTag: '2nd Prize'
     }
   ];
 
@@ -96,6 +106,126 @@
     aboutSec.appendChild(wrap);
   }
 
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function makeCertificateSvg(item) {
+    var title = esc(item.role.slice(0, 34));
+    var org = esc(item.org.slice(0, 44));
+    var date = esc(item.date);
+    var tag = esc(item.certTag || 'Credential');
+    var svg = '' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">' +
+        '<defs>' +
+          '<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#141418"/>' +
+            '<stop offset="100%" stop-color="#1f2128"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="640" height="400" fill="url(#cbg)"/>' +
+        '<rect x="18" y="18" width="604" height="364" rx="14" fill="none" stroke="#d0ff71" stroke-opacity="0.55" stroke-width="2"/>' +
+        '<rect x="28" y="28" width="584" height="344" rx="10" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>' +
+        '<text x="52" y="72" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#d0ff71" letter-spacing="2">CERTIFICATE OF ACHIEVEMENT · ' + tag.toUpperCase() + '</text>' +
+        '<text x="52" y="132" font-family="Inter,Arial,sans-serif" font-size="14" fill="#9ca3af">PRESENTED TO</text>' +
+        '<text x="52" y="172" font-family="Impact,Arial Narrow,sans-serif" font-size="38" fill="#ffffff">DAIYAN RAHMAN</text>' +
+        '<rect x="52" y="190" width="120" height="3" fill="#d0ff71"/>' +
+        '<text x="52" y="238" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#d0ff71">' + title + '</text>' +
+        '<text x="52" y="272" font-family="Inter,Arial,sans-serif" font-size="15" fill="#d4d4d8">' + org + '</text>' +
+        '<text x="52" y="336" font-family="Inter,Arial,sans-serif" font-size="13" fill="#9ca3af">ISSUED: ' + date + '</text>' +
+        '<circle cx="546" cy="314" r="34" fill="rgba(208,255,113,0.12)" stroke="#d0ff71" stroke-width="2"/>' +
+        '<path d="M534 314l8 8 16-16" fill="none" stroke="#d0ff71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function attachCertificatePopup(container) {
+    var popup = document.getElementById('dr-cert-popup');
+    if (!popup) {
+      popup = document.createElement('div');
+      popup.id = 'dr-cert-popup';
+      popup.innerHTML =
+        '<img src="" alt="Certificate preview">' +
+        '<div class="dr-cert-caption">' +
+          '<span class="dr-cert-title"></span>' +
+          '<span class="dr-cert-badge"></span>' +
+        '</div>';
+      document.body.appendChild(popup);
+    }
+
+    var img = popup.querySelector('img');
+    var titleEl = popup.querySelector('.dr-cert-title');
+    var badgeEl = popup.querySelector('.dr-cert-badge');
+
+    var targetX = 0, targetY = 0;
+    var curX = 0, curY = 0;
+    var active = false;
+    var rafId = null;
+
+    function tick() {
+      curX += (targetX - curX) * 0.18;
+      curY += (targetY - curY) * 0.18;
+      var tilt = Math.max(-4, Math.min(4, (targetX - curX) * 0.08));
+      popup.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg) scale(' + (active ? 1 : 0.88) + ')';
+      if (active || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function positionFromEvent(e) {
+      var w = 320, h = 238, gap = 22;
+      var x = e.clientX + gap;
+      var y = e.clientY - h / 2;
+      if (x + w > window.innerWidth - 16) x = e.clientX - w - gap;
+      if (y < 16) y = 16;
+      if (y + h > window.innerHeight - 16) y = window.innerHeight - h - 16;
+      targetX = x;
+      targetY = y;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    container.querySelectorAll('.dr-tl-item').forEach(function (el) {
+      el.addEventListener('mouseenter', function (e) {
+        if (window.innerWidth <= 810) return;
+        var certUrl = el.getAttribute('data-cert');
+        var fallbackSvg = el.getAttribute('data-cert-fallback');
+        var title = el.getAttribute('data-cert-title');
+        var tag = el.getAttribute('data-cert-tag');
+
+        img.onerror = function () {
+          img.onerror = null;
+          if (fallbackSvg) img.setAttribute('src', fallbackSvg);
+        };
+        img.setAttribute('src', certUrl || fallbackSvg);
+        img.setAttribute('alt', title + ' certificate');
+        titleEl.textContent = title;
+        badgeEl.textContent = tag;
+
+        positionFromEvent(e);
+        if (!active) { curX = targetX; curY = targetY; }
+        active = true;
+        popup.classList.add('is-visible');
+      });
+
+      el.addEventListener('mousemove', function (e) {
+        if (!active) return;
+        positionFromEvent(e);
+      });
+
+      el.addEventListener('mouseleave', function () {
+        active = false;
+        popup.classList.remove('is-visible');
+      });
+    });
+  }
+
   function mountJourneyTimeline() {
     var expSec = document.querySelector('section[data-framer-name="Experience"]');
     if (!expSec || document.getElementById('dr-journey-section')) return;
@@ -104,12 +234,13 @@
     div.id = 'dr-journey-section';
     div.className = 'dr-section-wrap';
     div.innerHTML =
-      '<div class="dr-stats-label"><span class="dr-dot"></span><span>Milestones &amp; Leadership</span></div>' +
+      '<div class="dr-stats-label"><span class="dr-dot"></span><span>Milestones &amp; Certificates (Hover to Preview)</span></div>' +
       '<h2 class="dr-sec-title">Discover My Journey</h2>' +
-      '<p class="dr-sec-sub">Blending software engineering, AI/ML research, mathematical problem-solving, and visual storytelling from 2019 to 2027.</p>' +
+      '<p class="dr-sec-sub">Blending software engineering, AI/ML research, mathematical problem-solving, and visual storytelling from 2019 to 2027 — hover any milestone to view its certificate.</p>' +
       '<ul class="dr-timeline">' +
         TIMELINE.map(function (item) {
-          return '<li class="dr-tl-item">' +
+          var fallbackSvg = makeCertificateSvg(item);
+          return '<li class="dr-tl-item" data-cert="' + esc(item.certFile) + '" data-cert-fallback="' + esc(fallbackSvg) + '" data-cert-title="' + esc(item.role) + '" data-cert-tag="' + esc(item.certTag) + '">' +
             '<span class="dr-tl-dot" aria-hidden="true"></span>' +
             '<div class="dr-tl-top">' +
               '<h3 class="dr-tl-role">' + item.role + '</h3>' +
@@ -123,6 +254,7 @@
 
     expSec.appendChild(div);
     expSec.classList.add('dr-upgraded');
+    attachCertificatePopup(div);
   }
 
   function mountTechStack() {
