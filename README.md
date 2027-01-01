@@ -66,21 +66,14 @@ Portfolio/
 ├── .vercelignore               # Excludes local/sensitive files from Vercel deploys
 ├── .gitignore                  # Git ignore rules
 ├── css/
-│   ├── github-projects.css     # Accordion showcase & hover preview popup styles
-│   └── style.css               # Additional design system styles
+│   └── github-projects.css     # Accordion showcase & hover preview popup styles
 ├── js/
 │   ├── github-projects.js      # Featured Projects & Photography renderer + hover popup
-│   ├── portfolio-fixes.js      # Runtime DOM/link/footer patcher & contact form toast handler
-│   ├── main.js                 # Core UI utilities
-│   ├── gallery.js              # Gallery interactions
-│   ├── simulators.js           # Interactive project simulators
-│   └── terminal.js             # Command palette & terminal mode
+│   └── portfolio-fixes.js      # Runtime DOM/link/footer patcher & contact form toast handler
 ├── assets/
 │   ├── data/
-│   │   ├── github-repos.json   # Structured GitHub README projects & photography data
-│   │   ├── projects.json       # Full portfolio project metadata
-│   │   └── projects.js         # Project data module
-│   └── images/                 # Local project covers (including custom EcoRoute, Cricket & Agribot art)
+│   │   └── github-repos.json   # Structured GitHub README projects & photography data
+│   └── images/                 # Project & photography cover images
 └── projects/                   # Individual project & photography detail pages
 ```
 

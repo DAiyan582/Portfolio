@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSAhub — Dynamic DSA Practice Platform — Daiyan Rahman</title>
+  <meta name="description" content="A zero-dependency, client-side algorithmic learning platform featuring 30+ interactive challenges, multi-language sandbox execution (Piston API, 15+ languages), real-time code tools, and peer community discussion.">
+  <meta name="author" content="Daiyan Rahman">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #1a1a1b;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 36px 24px 80px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: #d0ff71; color: #141416; }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-ghost:hover { border-color: #d0ff71; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d0ff71;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #d0ff71; box-shadow: 0 0 10px rgba(208,255,113,0.75);
+    }
+    h1 {
+      font-family: 'Antonio', 'Inter', sans-serif;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 0.98;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .summary {
+      font-size: 17px;
+      color: #c8c8c8;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #111113;
+      margin-bottom: 36px;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.9fr);
+      gap: 28px;
+    }
+    .card {
+      padding: 26px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .card h2 {
+      font-family: 'Antonio', 'Inter', sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #d0ff71;
+    }
+    .card ul { padding-left: 18px; color: #d5d5d5; }
+    .card li { margin-bottom: 10px; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e4e4e7;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #9a9a9a;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="nav-links">
+        <a class="btn btn-ghost" href="../index.html">← Back to Home</a>
+        <a class="btn btn-ghost" href="../projects.html">All Projects</a>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/DAiyan582/DSA_HUB" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </header>
+
+    <main>
+      <div class="eyebrow"><span class="dot"></span><span>JavaScript · EdTech · 2025</span></div>
+      <h1>DSAhub — Dynamic DSA Practice Platform</h1>
+      <p class="summary">A zero-dependency, client-side algorithmic learning platform featuring 30+ interactive challenges, multi-language sandbox execution (Piston API, 15+ languages), real-time code tools, and peer community discussion.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/DAiyan582/DSA_HUB" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        <a class="btn btn-ghost" href="https://dsa-app-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+      </div>
+
+      <div class="cover">
+        <img src="../assets/images/dsa_hub_cover.png" alt="DSAhub — Dynamic DSA Practice Platform cover">
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Key Highlights</h2>
+          <ul>
+        <li>30+ curated Data Structures & Algorithms problems across Arrays, Strings, Trees, Graphs, and DP</li>
+        <li>In-browser multi-language code runner powered by the Piston API supporting 15+ languages</li>
+        <li>Client-side authentication, daily streaks, gamified badges, and bookmark persistence via localStorage</li>
+        <li>Collaborative peer community discussion board and instant search/difficulty filtering</li>
+          </ul>
+        </section>
+        <aside class="card">
+          <h2>Tech &amp; Topics</h2>
+          <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Piston API</span>
+        <span class="tag">15+ Languages</span>
+        <span class="tag">Algorithms</span>
+        <span class="tag">Client-Side</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <span>© Copyright 2027. All Rights Reserved</span>
+      <span>Created by Daiyan Rahman</span>
+    </footer>
+  </div>
+</body>
+</html>

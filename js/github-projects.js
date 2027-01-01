@@ -17,6 +17,7 @@
         title: 'DSAhub — Dynamic DSA Practice Platform',
         description: 'A zero-dependency, client-side algorithmic learning platform featuring 30+ interactive challenges, multi-language sandbox execution (Piston API, 15+ languages), real-time code tools, and peer community discussion.',
         language: 'JavaScript',
+        href: './projects/dsa-hub.html',
         html_url: 'https://github.com/DAiyan582/DSA_HUB',
         homepage: 'https://dsa-app-ten.vercel.app/',
         topics: ['Algorithms', 'Piston API', '15+ Languages', 'Client-Side'],
@@ -27,6 +28,7 @@
         title: 'SMISHING Detector — Hybrid AI SMS Defense',
         description: 'A production-ready cybersecurity solution leveraging a dual-input hybrid deep learning architecture (1D-CNN + TF-IDF) to detect SMS phishing and spam across English and Bangla datasets with 93.17% accuracy, backed by a real-time Flask web detector and automated bulk batch analysis.',
         language: 'Python',
+        href: './projects/smishing-detector.html',
         html_url: 'https://github.com/DAiyan582/Computer-Security',
         homepage: '',
         topics: ['1D-CNN', 'TF-IDF', 'Flask', '93.17% Accuracy'],
@@ -37,6 +39,7 @@
         title: 'EcoRoute — Green Transport Route for BD',
         description: 'AI-based urban route decision support system for Dhaka (27 landmarks / 37 road segments, with a San Francisco hill-gradient benchmark). Combines a Random Forest CO₂ model (R² = 0.9965, MAE = 1.89 g/km), safety risk scoring, multi-objective Pareto routing (Fastest, Greenest, Safest, Balanced), Leaflet.js maps, and Explainable AI (XAI) recommendations backed by Flask + Gunicorn.',
         language: 'Python / Flask',
+        href: './projects/ecoroute.html',
         html_url: 'https://github.com/DAiyan582/Green-Transport-Route-for-BD',
         homepage: '',
         topics: ['CO₂ R² = 0.9965', 'Pareto Routing', 'Leaflet.js + Chart.js', 'Explainable AI'],
@@ -47,6 +50,7 @@
         title: 'Cricket Match Simulator (C)',
         description: 'A high-fidelity console-based 50-over ODI cricket simulation engine with dynamic batting lineups, stochastic event distribution, real-time live match telemetry, and automated scorecard export.',
         language: 'C',
+        href: './projects/cricket-simulator.html',
         html_url: 'https://github.com/DAiyan582/Cricket-Game',
         homepage: '',
         topics: ['50-Overs ODI', 'Simulation Engine', 'Telemetry', 'Scorecard Export'],
@@ -57,6 +61,7 @@
         title: 'Smart Agribot — IoT Agriculture Rover',
         description: 'An autonomous Arduino Nano-driven agricultural field rover engineered to mechanize 4 fundamental farming operations — seed sowing, pesticide spraying, weed cutting, and field navigation — via wireless Bluetooth telemetry.',
         language: 'C++ / Arduino',
+        href: './projects/smart-agribot.html',
         html_url: 'https://github.com/DAiyan582/EEE-project',
         homepage: '',
         topics: ['Arduino Nano', 'IoT', 'Robotics', 'Bluetooth'],
@@ -248,7 +253,12 @@
 
       var actionsHtml = '';
       if (type === 'github') {
-        actionsHtml += '<a class="ghp-btn ghp-btn-primary" href="' + escapeHtml(item.html_url) + '" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>';
+        if (item.href) {
+          actionsHtml += '<a class="ghp-btn ghp-btn-primary" href="' + escapeHtml(item.href) + '">Project Details ↗</a>';
+          actionsHtml += '<a class="ghp-btn ghp-btn-ghost" href="' + escapeHtml(item.html_url) + '" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>';
+        } else {
+          actionsHtml += '<a class="ghp-btn ghp-btn-primary" href="' + escapeHtml(item.html_url) + '" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>';
+        }
         if (item.homepage) {
           actionsHtml += '<a class="ghp-btn ghp-btn-ghost" href="' + escapeHtml(item.homepage) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>';
         }
@@ -355,6 +365,21 @@
       '</div>';
 
     section.querySelectorAll('.ghp-list').forEach(wireAccordions);
+
+    // Force clean browser navigation for local page links inside Featured Projects
+    // & Photography so Framer's SPA router can never hijack the click.
+    section.querySelectorAll('a[href]').forEach(function (link) {
+      if (link.getAttribute('target') === '_blank') return;
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        window.location.assign(href);
+      }, true);
+    });
+
     attachHoverPopup(section);
   }
 
