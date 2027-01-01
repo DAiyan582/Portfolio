@@ -257,7 +257,9 @@
         actionsHtml += '<a class="ghp-btn ghp-btn-ghost" href="https://www.photocrowd.com/daiyanrahman/" target="_blank" rel="noopener noreferrer">PhotoCrowd ↗</a>';
       }
 
-      var thumbHref = type === 'github' ? './projects.html' : (item.href || './projects.html');
+      var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      var projectsHref = isHttp ? '/projects' : './projects.html';
+      var thumbHref = type === 'github' ? projectsHref : (isHttp && item.href ? item.href.replace(/^\.\//, '/').replace(/\.html$/i, '') : (item.href || projectsHref));
       var thumbLabel = type === 'github' ? 'View in Projects ↗' : 'View Series ↗';
       var openDefault = type === 'github' && idx === 0;
       return '' +

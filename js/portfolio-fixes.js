@@ -9,6 +9,37 @@
   var EMAIL = 'daiyanrahman900@gmail.com';
   var EMAIL_HREF = 'mailto:' + EMAIL;
   var CURRENT_YEAR = new Date().getFullYear();
+  var IS_HTTP = location.protocol === 'http:' || location.protocol === 'https:';
+
+  // Normalize *.html URLs immediately on http/https so Framer's SPA router
+  // recognizes /projects, /about, and / instead of redirecting back to Home.
+  if (IS_HTTP && /\.html$/i.test(location.pathname)) {
+    var cleanPath = location.pathname.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '') || '/';
+    try {
+      history.replaceState(null, '', cleanPath + location.search + location.hash);
+    } catch (e) {}
+  }
+
+  // Ensure the new Featured Projects showcase assets stay loaded if a user
+  // started on /projects or /about and navigated to / via Framer's SPA router.
+  function ensureHomeShowcaseLoaded() {
+    if (!IS_HTTP) return;
+    var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (p !== '/' && !/\/index\.html$/i.test(p)) return;
+
+    if (!document.querySelector('link[href*="github-projects.css"]')) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/css/github-projects.css';
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('script[src*="github-projects.js"]')) {
+      var script = document.createElement('script');
+      script.src = '/js/github-projects.js';
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+  }
 
   var SOCIAL_MAP = {
     'https://www.instagram.com/': 'https://www.instagram.com/d_cikada3301/?__pwa=1',
@@ -65,11 +96,15 @@
         a.setAttribute('href', EMAIL_HREF);
         a.removeAttribute('target');
       } else if (href === './404#hero' || href === '/404#hero') {
-        a.setAttribute('href', './projects.html');
+        a.setAttribute('href', IS_HTTP ? '/projects' : './projects.html');
       } else if (SOCIAL_MAP[href]) {
         a.setAttribute('href', SOCIAL_MAP[href]);
         a.setAttribute('rel', 'noopener noreferrer');
-      } else if (/^\.\.?\/(about|projects)(\/[a-z0-9-]+)?(#.*)?$/i.test(href)) {
+      } else if (IS_HTTP && /^\.\.?\/(about|projects)(\/[a-z0-9-]+)?\.html(#.*)?$/i.test(href)) {
+        // On http/https (localhost server.js & Vercel cleanUrls), keep clean URLs
+        // so Framer's SPA router never treats *.html as an unknown route.
+        a.setAttribute('href', href.replace(/^\.\.?\/((?:about|projects)(?:\/[a-z0-9-]+)?)\.html(#.*)?$/i, '/$1$2'));
+      } else if (!IS_HTTP && /^\.\.?\/(about|projects)(\/[a-z0-9-]+)?(#.*)?$/i.test(href)) {
         a.setAttribute('href', href.replace(/^(\.\.?\/(?:about|projects)(?:\/[a-z0-9-]+)?)(#.*)?$/i, '$1.html$2'));
       }
     }
@@ -137,6 +172,7 @@
 
   function init() {
     applyDomPatches();
+    ensureHomeShowcaseLoaded();
     wireContactForms();
     if (document.body) {
       new MutationObserver(schedulePatch).observe(document.body, {
@@ -144,6 +180,10 @@
         subtree: true
       });
     }
+    window.addEventListener('popstate', ensureHomeShowcaseLoaded);
+    document.addEventListener('click', function () {
+      setTimeout(ensureHomeShowcaseLoaded, 120);
+    }, true);
   }
 
   if (document.readyState === 'loading') {
