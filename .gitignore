@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Sensitive credentials & recovery codes — never commit!
+vercel-recovery-codes-*.txt
+*.pem
+*.key
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

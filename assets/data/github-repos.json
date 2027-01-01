@@ -1,0 +1,88 @@
+{
+  "githubProjects": [
+    {
+      "name": "DSA_HUB",
+      "title": "DSAhub — Dynamic DSA Practice Platform",
+      "description": "A zero-dependency, client-side algorithmic learning platform featuring 30+ interactive challenges, multi-language sandbox execution (Piston API, 15+ languages), real-time code tools, and peer community discussion.",
+      "language": "JavaScript",
+      "html_url": "https://github.com/DAiyan582/DSA_HUB",
+      "homepage": "https://dsa-app-ten.vercel.app/",
+      "topics": ["Algorithms", "Piston API", "15+ Languages", "Client-Side"],
+      "image": "./assets/images/dsa_hub_cover.png"
+    },
+    {
+      "name": "Computer-Security",
+      "title": "SMISHING Detector — Hybrid AI SMS Defense",
+      "description": "A production-ready cybersecurity solution leveraging a dual-input hybrid deep learning architecture (1D-CNN + TF-IDF) to detect SMS phishing and spam across English and Bangla datasets with 93.17% accuracy, backed by a real-time Flask web detector and automated bulk batch analysis.",
+      "language": "Python",
+      "html_url": "https://github.com/DAiyan582/Computer-Security",
+      "homepage": "",
+      "topics": ["1D-CNN", "TF-IDF", "Flask", "93.17% Accuracy"],
+      "image": "./assets/images/spam_detection_cover.png"
+    },
+    {
+      "name": "Green-Transport-Route-for-BD",
+      "title": "EcoRoute — Green Transport Route for BD",
+      "description": "AI-based urban route decision support system for Dhaka (27 landmarks / 37 road segments, with a San Francisco hill-gradient benchmark). Combines a Random Forest CO₂ model (R² = 0.9965, MAE = 1.89 g/km), safety risk scoring, multi-objective Pareto routing (Fastest, Greenest, Safest, Balanced), Leaflet.js maps, and Explainable AI (XAI) recommendations backed by Flask + Gunicorn.",
+      "language": "Python / Flask",
+      "html_url": "https://github.com/DAiyan582/Green-Transport-Route-for-BD",
+      "homepage": "",
+      "topics": ["CO₂ R² = 0.9965", "Pareto Routing", "Leaflet.js + Chart.js", "Explainable AI"],
+      "image": "./assets/images/ecoroute_cover.jpg"
+    },
+    {
+      "name": "Cricket-Game",
+      "title": "Cricket Match Simulator (C)",
+      "description": "A high-fidelity console-based 50-over ODI cricket simulation engine with dynamic batting lineups, stochastic event distribution, real-time live match telemetry, and automated scorecard export.",
+      "language": "C",
+      "html_url": "https://github.com/DAiyan582/Cricket-Game",
+      "homepage": "",
+      "topics": ["50-Overs ODI", "Simulation Engine", "Telemetry", "Scorecard Export"],
+      "image": "./assets/images/cricket_simulator_cover.jpg"
+    },
+    {
+      "name": "EEE-project",
+      "title": "Smart Agribot — IoT Agriculture Rover",
+      "description": "An autonomous Arduino Nano-driven agricultural field rover engineered to mechanize 4 fundamental farming operations — seed sowing, pesticide spraying, weed cutting, and field navigation — via wireless Bluetooth telemetry.",
+      "language": "C++ / Arduino",
+      "html_url": "https://github.com/DAiyan582/EEE-project",
+      "homepage": "",
+      "topics": ["Arduino Nano", "IoT", "Robotics", "Bluetooth"],
+      "image": "./assets/images/smart_agribot_cover.jpg"
+    }
+  ],
+  "photography": [
+    {
+      "title": "A Egg Seller",
+      "description": "A poignant documentary photography series capturing the resilience of everyday micro-entrepreneurs in the vibrant streets of Bangladesh — recognized in PhotoCrowd.",
+      "category": "Street Photography",
+      "href": "./projects/pantone-very-peri-poster-design.html",
+      "topics": ["Documentary", "Monochrome", "PhotoCrowd"],
+      "image": "https://framerusercontent.com/images/i0iRRjKF80KDGCxtHWreGYRCsI.jpg?width=5184&height=3456"
+    },
+    {
+      "title": "Rhythm of Life",
+      "description": "A cinematic road exploration documenting highway motion, transient horizons, golden hour light transitions, and atmospheric lifestyle silhouettes in motion.",
+      "category": "Highway Photography",
+      "href": "./projects/intenza-brand-boutique-e-gift-card-design.html",
+      "topics": ["Motion Blur", "Golden Hour", "PhotoCrowd"],
+      "image": "./assets/images/rythem_cover.jpg"
+    },
+    {
+      "title": "Natures & Botanica",
+      "description": "A macro visual study capturing delicate organic textures, petal veins, soft dew drops, and ephemeral bloom moments of Bangladeshi flora with velvety bokeh.",
+      "category": "Macro & Fine Art",
+      "href": "./projects/innovatetech-identity-rollout.html",
+      "topics": ["Macro Art", "Botanical", "Fine Art"],
+      "image": "./assets/images/natures_cover.jpg"
+    },
+    {
+      "title": "My Crush — Feline Portraiture",
+      "description": "An endearing portrait study highlighting expressive feline curiosity, luminous iris reflections, and fine fur texture rendered with gentle ambient light.",
+      "category": "Portraiture",
+      "href": "./projects/vistahaven-stunning-real-estate-template.html",
+      "topics": ["Animal Portrait", "Catchlight", "Storytelling"],
+      "image": "./assets/images/my_crush_cover.jpg"
+    }
+  ]
+}
