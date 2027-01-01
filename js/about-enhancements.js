@@ -15,39 +15,63 @@
       date: '2023 – May 2027',
       org: 'United International University (UIU)',
       desc: 'Pursuing undergraduate honours while building full-stack web apps, Green Computing AI models, and IoT robotics.',
-      certFile: './assets/certificates/uiu-honours.jpg',
+      certFile: '',
       certTag: 'Academic'
     },
     {
-      role: 'UIU Photography Club',
+      role: 'PhotoCrowd Contributor & UIU Photography Club',
       date: '2024 – Present',
-      org: 'General Member · Visual Storytelling',
-      desc: 'Collaborating on campus exhibitions, street documentation, and creative visual storytelling.',
-      certFile: './assets/certificates/uiu-photography-club.jpg',
-      certTag: 'Membership'
-    },
-    {
-      role: 'PhotoCrowd Contributor (Daiyan Studio)',
-      date: 'Mar 2024 – Present',
-      org: 'Global Photography Community',
+      org: 'Daiyan Studio · Global Photography Community',
       desc: 'Published documentary, highway motion, macro botanical, and portrait photography series recognized on PhotoCrowd.',
-      certFile: './assets/certificates/photocrowd.jpg',
+      certFile: './assets/images/natures_cover.jpg',
       certTag: 'Photography'
     },
     {
-      role: 'Founder & General Secretary',
+      role: 'Founder & General Secretary — SRCC Math Club',
       date: '2019 – 2024',
       org: 'SRCC Math Club · SRCC Science Club',
       desc: 'Founded and led the math club, mentored peers in algorithmic thinking, and organized problem-solving workshops.',
-      certFile: './assets/certificates/srcc-math-club.jpg',
+      certFile: '',
       certTag: 'Leadership'
     },
     {
-      role: '2nd Prize — Math Olympiad',
-      date: 'Award',
-      org: 'SOS Hermann Gmeiner College Dhaka Science Fest',
-      desc: 'Recognized for analytical problem-solving and mathematical reasoning in inter-college competition.',
-      certFile: './assets/certificates/math-olympiad.jpg',
+      role: 'Caretutors Verified Educator Certificate',
+      date: 'Certificate #294217',
+      org: 'Caretutors',
+      desc: 'Verified educator & academic mentor credential.',
+      certFile: '',
+      certHref: './assets/images/Copy%20of%20caretutors_certificate_294217.pdf',
+      certLinkText: 'Open Certificate PDF ↗',
+      certTag: 'Verified'
+    },
+    {
+      role: 'Intro to Computer Science — Certificate of Completion',
+      date: 'Code.org · Amazon',
+      org: 'Code.org (Sponsored by Amazon)',
+      desc: 'Completed the accelerated K-8 Intro to Computer Science course demonstrating foundational programming & CS concepts.',
+      certFile: './assets/images/eyJuYW1lIjoiUy5NIERBSVlBTiBSQUhNQU4gTEFCQkFZQUsiLCJjb3Vyc2UiOiJhY2NlbGVyYXRlZCIsImRvbm9yIjoiQW1hem9uIn0=.jpg',
+      certHref: './assets/images/eyJuYW1lIjoiUy5NIERBSVlBTiBSQUhNQU4gTEFCQkFZQUsiLCJjb3Vyc2UiOiJhY2NlbGVyYXRlZCIsImRvbm9yIjoiQW1hem9uIn0=.jpg',
+      certLinkText: 'View Certificate ↗',
+      certTag: 'CS Course'
+    },
+    {
+      role: 'Scholastica International Mathematics Summit (SIMS)',
+      date: '2020',
+      org: 'Scholastica Math Club',
+      desc: 'Certificate of Participation in the Scholastica International Mathematics Summit 2020.',
+      certFile: './assets/images/IMG20220329085402_01.jpg',
+      certHref: './assets/images/IMG20220329085402_01.jpg',
+      certLinkText: 'View Certificate ↗',
+      certTag: 'Summit 2020'
+    },
+    {
+      role: '2nd Position — Mathematics Olympiad (Senior)',
+      date: '23 Mar 2019',
+      org: '13th SOS HGC Excelencia De Merito Carnival · SOS Hermann Gmeiner College Dhaka',
+      desc: 'Secured 2nd Position in the Senior Mathematics Olympiad at SOS Hermann Gmeiner College Dhaka.',
+      certFile: './assets/images/IMG20220329085352.jpg',
+      certHref: './assets/images/IMG20220329085352.jpg',
+      certLinkText: 'View Certificate ↗',
       certTag: '2nd Prize'
     }
   ];
@@ -101,6 +125,11 @@
             '<div class="dr-stat-sub">' + s.sub + '</div>' +
           '</div>';
         }).join('') +
+      '</div>' +
+      '<div class="dr-cta-strip">' +
+        '<a class="dr-cta-btn dr-cta-primary" href="./projects.html">View Featured Projects ↗</a>' +
+        '<a class="dr-cta-btn dr-cta-ghost" href="./projects.html#photography">Explore Photography ↗</a>' +
+        '<a class="dr-cta-btn dr-cta-ghost" href="https://github.com/DAiyan582" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>' +
       '</div>';
 
     aboutSec.appendChild(wrap);
@@ -240,7 +269,10 @@
       '<ul class="dr-timeline">' +
         TIMELINE.map(function (item) {
           var fallbackSvg = makeCertificateSvg(item);
-          return '<li class="dr-tl-item" data-cert="' + esc(item.certFile) + '" data-cert-fallback="' + esc(fallbackSvg) + '" data-cert-title="' + esc(item.role) + '" data-cert-tag="' + esc(item.certTag) + '">' +
+          var certLink = item.certHref
+            ? '<a class="dr-tl-cert-link" href="' + esc(item.certHref) + '" target="_blank" rel="noopener noreferrer">' + esc(item.certLinkText || 'View Certificate ↗') + '</a>'
+            : '';
+          return '<li class="dr-tl-item" data-cert="' + esc(item.certFile || '') + '" data-cert-fallback="' + esc(fallbackSvg) + '" data-cert-title="' + esc(item.role) + '" data-cert-tag="' + esc(item.certTag) + '">' +
             '<span class="dr-tl-dot" aria-hidden="true"></span>' +
             '<div class="dr-tl-top">' +
               '<h3 class="dr-tl-role">' + item.role + '</h3>' +
@@ -248,9 +280,15 @@
             '</div>' +
             '<div class="dr-tl-org">' + item.org + '</div>' +
             '<p class="dr-tl-desc">' + item.desc + '</p>' +
+            certLink +
           '</li>';
         }).join('') +
-      '</ul>';
+      '</ul>' +
+      '<div class="dr-cta-strip">' +
+        '<a class="dr-cta-btn dr-cta-primary" href="./projects.html">View Featured Projects ↗</a>' +
+        '<a class="dr-cta-btn dr-cta-ghost" href="./projects.html#photography">Explore Photography ↗</a>' +
+        '<a class="dr-cta-btn dr-cta-ghost" href="https://github.com/DAiyan582" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>' +
+      '</div>';
 
     expSec.appendChild(div);
     expSec.classList.add('dr-upgraded');
