@@ -30,12 +30,12 @@
     if (!document.querySelector('link[href*="github-projects.css"]')) {
       var link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/css/github-projects.css';
+      link.href = '/css/github-projects.css?v=2';
       document.head.appendChild(link);
     }
     if (!document.querySelector('script[src*="github-projects.js"]')) {
       var script = document.createElement('script');
-      script.src = '/js/github-projects.js';
+      script.src = '/js/github-projects.js?v=2';
       script.defer = true;
       document.body.appendChild(script);
     }

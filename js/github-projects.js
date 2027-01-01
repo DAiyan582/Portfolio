@@ -358,6 +358,20 @@
       '</div>';
 
     section.querySelectorAll('.ghp-list').forEach(wireAccordions);
+
+    // Force a clean full-page navigation on thumbnail clicks so Framer's SPA
+    // router can never hijack the click and show the old cached Home page.
+    section.querySelectorAll('.ghp-inline-thumb').forEach(function (thumb) {
+      thumb.addEventListener('click', function (e) {
+        var href = thumb.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        window.location.assign(href);
+      }, true);
+    });
+
     attachHoverPopup(section);
   }
 
