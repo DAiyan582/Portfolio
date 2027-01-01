@@ -142,6 +142,22 @@
       .gallery { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
     }
+    @media (prefers-color-scheme: light) {
+      body { background: #ffffff; color: #18181b; }
+      .eyebrow { color: #4f46e5; }
+      .dot { background: #4f46e5; box-shadow: 0 0 10px rgba(79,70,229,0.45); }
+      h1 { color: #18181b; }
+      .summary { color: #27272a; }
+      .btn-primary { background: #18181b; color: #ffffff; }
+      .btn-ghost { background: rgba(24,24,27,0.04); color: #18181b; border-color: rgba(24,24,27,0.2); }
+      .btn-ghost:hover { border-color: #4f46e5; }
+      .card { background: rgba(24,24,27,0.03); border-color: rgba(24,24,27,0.12); }
+      .card h2 { color: #4f46e5; }
+      .card ul { color: #27272a; }
+      .tag { color: #1f2937; background: rgba(24,24,27,0.05); border-color: rgba(24,24,27,0.14); }
+      .cover, .shot { border-color: rgba(24,24,27,0.14); background: #f4f4f5; }
+      footer { border-top-color: rgba(24,24,27,0.14); color: #4b5563; }
+    }
   </style>
 </head>
 <body>

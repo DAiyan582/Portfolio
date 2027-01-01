@@ -468,3 +468,104 @@ section[data-framer-name="Project"].ghp-replaced > :not(#gh-projects-section) {
     display: none !important;
   }
 }
+
+/* Light theme support — crisp dark typography & subtle borders */
+@media (prefers-color-scheme: light) {
+  section[data-framer-name="Project"].ghp-replaced,
+  #gh-projects-section {
+    background: #ffffff !important;
+    color: #18181b;
+  }
+
+  .ghp-eyebrow {
+    color: #4f46e5;
+  }
+
+  .ghp-dot {
+    background: #4f46e5;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.45);
+  }
+
+  .ghp-title,
+  .ghp-index,
+  .ghp-name {
+    color: #18181b;
+  }
+
+  .ghp-subtitle,
+  .ghp-hint,
+  .ghp-stat {
+    color: #4b5563;
+  }
+
+  .ghp-status-pill {
+    color: #1f2937;
+    background: rgba(24, 24, 27, 0.04);
+    border-color: rgba(24, 24, 27, 0.16);
+  }
+
+  .ghp-status-pill:hover {
+    border-color: #4f46e5;
+    background: rgba(79, 70, 229, 0.08);
+  }
+
+  .ghp-list {
+    border-top-color: rgba(24, 24, 27, 0.16);
+  }
+
+  .ghp-item {
+    border-bottom-color: rgba(24, 24, 27, 0.16);
+  }
+
+  .ghp-item:hover {
+    border-bottom-color: #4f46e5;
+  }
+
+  .ghp-item:hover .ghp-index,
+  .ghp-item.is-open .ghp-index,
+  .ghp-item:hover .ghp-name,
+  .ghp-item.is-open .ghp-name,
+  .ghp-item.is-open .ghp-chevron {
+    color: #4f46e5;
+  }
+
+  .ghp-lang-mini {
+    color: #374151;
+    border-color: rgba(24, 24, 27, 0.18);
+    background: rgba(24, 24, 27, 0.04);
+  }
+
+  .ghp-chevron {
+    color: #18181b;
+  }
+
+  .ghp-desc {
+    color: #27272a;
+  }
+
+  .ghp-tag {
+    color: #1f2937;
+    background: rgba(24, 24, 27, 0.05);
+    border-color: rgba(24, 24, 27, 0.14);
+  }
+
+  .ghp-btn-primary {
+    background: #18181b;
+    color: #ffffff;
+  }
+
+  .ghp-btn-ghost {
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.25);
+    background: transparent;
+  }
+
+  .ghp-btn-ghost:hover {
+    border-color: #4f46e5;
+  }
+
+  .ghp-inline-thumb {
+    border-color: rgba(24, 24, 27, 0.14);
+    background: #f4f4f5;
+  }
+}
