@@ -258,9 +258,9 @@
       }
 
       var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-      var projectsHref = isHttp ? '/projects' : './projects.html';
+      var projectsHref = isHttp ? '/projects#project' : './projects.html#project';
       var thumbHref = type === 'github' ? projectsHref : (isHttp && item.href ? item.href.replace(/^\.\//, '/').replace(/\.html$/i, '') : (item.href || projectsHref));
-      var thumbLabel = type === 'github' ? 'View in Projects ↗' : 'View Series ↗';
+      var thumbLabel = type === 'github' ? 'Visual Showcase ↗' : 'View Series ↗';
       var openDefault = type === 'github' && idx === 0;
       return '' +
         '<li class="ghp-item' + (openDefault ? ' is-open' : '') + '" data-preview="' + escapeHtml(preview) + '" data-title="' + escapeHtml(item.title) + '" data-lang="' + escapeHtml(badge) + '">' +
