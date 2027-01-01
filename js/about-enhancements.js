@@ -159,7 +159,41 @@
     techSec.classList.add('dr-upgraded');
   }
 
+  function wireHeaderNav() {
+    var toggleBtn = document.querySelector('.framer-180qzzk[data-framer-name="Toggle Button"]');
+    if (!toggleBtn || document.getElementById('dr-nav-dropdown')) return;
+
+    toggleBtn.style.cursor = 'pointer';
+    var menu = document.createElement('div');
+    menu.id = 'dr-nav-dropdown';
+    menu.innerHTML =
+      '<a href="./index.html">Home</a>' +
+      '<a href="./about.html" class="is-active">About</a>' +
+      '<a href="./projects.html">Projects</a>' +
+      '<a href="#contact">Contact</a>';
+    document.body.appendChild(menu);
+
+    toggleBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      menu.classList.toggle('is-open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        menu.classList.remove('is-open');
+      }
+    });
+
+    menu.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('is-open');
+      });
+    });
+  }
+
   function boot() {
+    wireHeaderNav();
     mountImpactStats();
     mountJourneyTimeline();
     mountTechStack();
