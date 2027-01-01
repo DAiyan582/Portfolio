@@ -1,0 +1,10 @@
+node_modules
+.git
+vercel-recovery-codes-*.txt
+open_portfolio.bat
+server.js
+README.md
+.env
+.env.*
+*.pem
+*.key
