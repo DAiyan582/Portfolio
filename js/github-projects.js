@@ -348,7 +348,9 @@
 
         '<div class="ghp-footer-row">' +
           '<span class="ghp-hint">Hover any row on desktop for a live visual preview · Click to expand details</span>' +
-          '<a class="ghp-btn ghp-btn-ghost" href="./projects.html">Browse All Projects ↗</a>' +
+          (isProjectsPage()
+            ? '<a class="ghp-btn ghp-btn-ghost" href="./index.html">← Back to Home</a>'
+            : '<a class="ghp-btn ghp-btn-ghost" href="./projects.html">Browse All Projects ↗</a>') +
         '</div>' +
       '</div>';
 
@@ -359,6 +361,15 @@
   function isHomePage() {
     var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
     return path === '/' || /\/index\.html$/i.test(path);
+  }
+
+  function isProjectsPage() {
+    var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    return /\/projects(?:\.html)?$/i.test(path);
+  }
+
+  function isShowcasePage() {
+    return isHomePage() || isProjectsPage();
   }
 
   function cleanupWhenNotHome() {
@@ -372,7 +383,7 @@
   }
 
   function ensureSectionMounted() {
-    if (!isHomePage()) {
+    if (!isShowcasePage()) {
       cleanupWhenNotHome();
       return false;
     }
@@ -400,7 +411,7 @@
   var syncTimer = null;
 
   function syncShowcase() {
-    if (!isHomePage()) {
+    if (!isShowcasePage()) {
       cleanupWhenNotHome();
       return;
     }
@@ -431,7 +442,7 @@
       .then(function (data) {
         if (data && (Array.isArray(data.githubProjects) || Array.isArray(data.photography))) {
           cachedData = data;
-          if (isHomePage() && ensureSectionMounted()) {
+          if (isShowcasePage() && ensureSectionMounted()) {
             render(cachedData);
           }
         }
